@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+---
+<article class="post" data-pagefind-body>
+  <header class="post-head"><h1>{{ title }}</h1></header>
+  {% if cover %}<figure class="post-cover"><img src="{{ cover }}" alt=""></figure>{% endif %}
+  <div class="prose">{{ content | safe }}</div>
+</article>

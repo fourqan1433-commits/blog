@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: بحث
+permalink: /search/
+---
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<header class="page-head"><h1>البحث في المدونة</h1></header>
+<div id="search" class="search-box"></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var ui = new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      showImages: false,
+      resetStyles: false,
+      translations: {
+        placeholder: 'اكتب كلمة أو عبارة…',
+        zero_results: 'لا نتائج لـ [SEARCH_TERM]',
+        many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
+        one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
+        load_more: 'المزيد من النتائج',
+        filters_label: 'تصفية',
+        clear_search: 'مسح'
+      }
+    });
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  });
+</script>

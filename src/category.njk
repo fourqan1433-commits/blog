@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.categoryList
+  size: 1
+  alias: cat
+permalink: "/categories/{{ cat.slug }}/"
+eleventyComputed:
+  title: "تصنيف: {{ cat.name }}"
+---
+<header class="page-head">
+  <nav class="crumbs"><a href="/categories/">التصنيفات</a> ‹</nav>
+  <h1>{{ cat.name }}</h1>
+  <p class="muted">{{ cat.posts.length | arNum }} عنصرًا</p>
+</header>
+<div class="grid">
+  {% for item in cat.posts %}{% include "card.njk" %}{% endfor %}
+</div>

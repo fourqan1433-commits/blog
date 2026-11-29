@@ -1,0 +1,15 @@
+{% set sec = item.url | sectionOf %}
+<article class="card">
+  {% if item.data.cover %}<a class="card-cover" href="{{ item.url }}" tabindex="-1"><img src="{{ item.data.cover }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="card-body">
+    <div class="meta">
+      {% for s in site.sections %}{% if s.key == sec %}<a class="badge badge-{{ sec }}" href="{{ s.url }}">{{ s.title }}</a>{% endif %}{% endfor %}
+      <time datetime="{{ item.date | isoDate }}">{{ item.date | arDate }}</time>
+      {% if item.data.attachment %}<span class="pdf-flag" title="مرفق PDF">PDF</span>{% endif %}
+    </div>
+    <h3><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+    {% if item.data.summary %}<p>{{ item.data.summary }}</p>{% endif %}
+    {% set cats = item.data.categories | asList %}
+    {% if cats.length %}<div class="tags">{% for c in cats %}<a href="/categories/{{ c | trim | arSlug }}/">#{{ c | trim }}</a>{% endfor %}</div>{% endif %}
+  </div>
+</article>

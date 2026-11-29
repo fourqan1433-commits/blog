@@ -1,0 +1,9 @@
+{% if pagination.pages.length > 1 %}
+<nav class="pagination" aria-label="الصفحات">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">→ السابق</a>{% endif %}
+  {% for p in pagination.pages %}
+    <a href="{{ pagination.hrefs[loop.index0] }}" {% if loop.index0 == pagination.pageNumber %}aria-current="page"{% endif %}>{{ loop.index | arNum }}</a>
+  {% endfor %}
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">التالي ←</a>{% endif %}
+</nav>
+{% endif %}

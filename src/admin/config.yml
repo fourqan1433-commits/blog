@@ -1,0 +1,106 @@
+# إعدادات لوحة المشرف (Decap CMS)
+backend:
+  name: github
+  repo: fourqan1433-commits/blog
+  branch: main
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "إضافة {{collection}}: {{slug}}"
+    update: "تعديل {{collection}}: {{slug}}"
+    delete: "حذف {{collection}}: {{slug}}"
+    uploadMedia: "رفع ملف {{path}}"
+    deleteMedia: "حذف ملف {{path}}"
+
+locale: ar
+site_url: /
+display_url: /
+
+# الصور وملفات PDF تُحفظ هنا
+media_folder: src/uploads
+public_folder: /uploads
+
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: "-"
+
+collections:
+  - name: articles
+    label: "مقالات"
+    label_singular: "مقال"
+    folder: src/articles
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, order]
+    view_filters:
+      - { label: "المسودات", field: draft, pattern: true }
+    fields: &fields
+      - { label: "العنوان", name: title, widget: string }
+      - { label: "التاريخ", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "ملخص قصير (يظهر في البطاقات وفي نتائج البحث)", name: summary, widget: text, required: false }
+      - { label: "التصنيفات (افصل بينها بفاصلة)", name: categories, widget: list, required: false, allow_add: true }
+      - { label: "صورة الغلاف", name: cover, widget: image, required: false }
+      - { label: "ملف PDF مرفق", name: attachment, widget: file, required: false }
+      - { label: "اسم الملف المرفق كما يظهر للقارئ", name: attachmentTitle, widget: string, required: false }
+      - { label: "رقم الترتيب (اختياري: 1 يظهر أولًا. اتركه فارغًا ليُرتَّب بالتاريخ)", name: order, widget: number, value_type: int, required: false }
+      - { label: "مسودة (لا تظهر للزوار)", name: draft, widget: boolean, default: false, required: false }
+      - { label: "النص", name: body, widget: markdown }
+
+  - name: research
+    label: "بحوث"
+    label_singular: "بحث"
+    folder: src/research
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, order]
+    fields: *fields
+
+  - name: letters
+    label: "رسائل"
+    label_singular: "رسالة"
+    folder: src/letters
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, order]
+    fields: *fields
+
+  - name: pages
+    label: "صفحات"
+    delete: false
+    files:
+      - label: "عني"
+        name: about
+        file: src/about.md
+        fields:
+          - { label: "Layout", name: layout, widget: hidden, default: "layouts/page.njk" }
+          - { label: "الرابط", name: permalink, widget: hidden, default: "/about/" }
+          - { label: "العنوان", name: title, widget: string }
+          - { label: "صورة", name: cover, widget: image, required: false }
+          - { label: "النص", name: body, widget: markdown }
+
+  - name: settings
+    label: "إعدادات المدونة"
+    delete: false
+    files:
+      - label: "الاسم والوصف"
+        name: site
+        file: src/_data/site.json
+        fields:
+          - { label: "اسم المدونة", name: name, widget: string }
+          - { label: "العبارة تحت الاسم", name: tagline, widget: string }
+          - { label: "وصف المدونة (لمحركات البحث)", name: description, widget: string }
+          - { label: "رابط الموقع", name: url, widget: string }
+          - label: "الأقسام"
+            name: sections
+            widget: list
+            allow_add: false
+            fields:
+              - { label: "المعرّف (لا تغيّره)", name: key, widget: string }
+              - { label: "اسم القسم", name: title, widget: string }
+              - { label: "الرابط (لا تغيّره)", name: url, widget: string }

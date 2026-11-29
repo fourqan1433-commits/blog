@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+---
+<section class="hero">
+  <h1>{{ site.name }}</h1>
+  <p class="hero-tag">{{ site.tagline }}</p>
+  <form class="hero-search" action="/search/" method="get" role="search">
+    <input type="search" name="q" placeholder="ابحث في المدونة…" aria-label="ابحث في المدونة">
+    <button type="submit">بحث</button>
+  </form>
+</section>
+
+{% for s in site.sections %}
+{% set items = collections[s.key] %}
+{% if items.length %}
+<section class="home-section">
+  <div class="section-head">
+    <h2>{{ s.title }}</h2>
+    <a href="{{ s.url }}" class="more">عرض الكل ({{ items.length | arNum }}) ←</a>
+  </div>
+  <div class="grid">
+    {% for item in items | limit(3) %}{% include "card.njk" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+{% if collections.categoryList.length %}
+<section class="home-section">
+  <div class="section-head"><h2>التصنيفات</h2><a href="/categories/" class="more">كل التصنيفات ←</a></div>
+  <div class="chips">
+    {% for c in collections.categoryList | limit(20) %}<a href="/categories/{{ c.slug }}/">{{ c.name }} <span>{{ c.posts.length | arNum }}</span></a>{% endfor %}
+  </div>
+</section>
+{% endif %}
