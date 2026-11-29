@@ -33,7 +33,7 @@ export async function onRequest({ request, env }) {
     headers: { "content-type": "application/json", accept: "application/json", "user-agent": "taleb-ilm-blog" },
     body: JSON.stringify({
       client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
+      client_secret: env.GITHUB_SECRET || env.GITHUB_CLIENT_SECRET,
       code,
       redirect_uri: `${url.origin}/api/callback`,
     }),
