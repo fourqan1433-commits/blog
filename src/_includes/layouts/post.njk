@@ -10,7 +10,7 @@ layout: layouts/base.njk
     {% if summary %}<p class="lead">{{ summary }}</p>{% endif %}
     <div class="meta" data-pagefind-ignore>
       <span class="badge badge-{{ sec }}" data-pagefind-filter="القسم">{{ secInfo.title }}</span>
-      <time datetime="{{ page.date | isoDate }}">{{ page.date | arDate }}</time>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | arDate }}</time><span class="muted">({{ page.date | gDate }})</span>
       <span>· قراءة نحو {{ content | readingTime | arNum }} دقيقة</span>
     </div>
   </header>

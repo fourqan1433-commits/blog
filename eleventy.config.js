@@ -69,8 +69,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("year", () => new Date().getFullYear().toLocaleString("ar-EG", { useGrouping: false }));
   eleventyConfig.addFilter("arSlug", arSlug);
   eleventyConfig.addFilter("asList", asList);
+  // التاريخ الهجري (تقويم أم القرى)، والميلادي بجانبه في صفحة المقال
   eleventyConfig.addFilter("arDate", (d) =>
-    new Intl.DateTimeFormat("ar-EG", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d))
+    new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d))
+  );
+  eleventyConfig.addFilter("gDate", (d) =>
+    new Intl.DateTimeFormat("ar-EG", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)) + "م"
   );
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("arNum", (n) => Number(n).toLocaleString("ar-EG"));

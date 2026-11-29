@@ -144,6 +144,10 @@ main { min-height: 60vh; padding-bottom: 64px; }
 .prose h2 { font-size: 26px; margin: 2em 0 .5em; line-height: 1.5; }
 .prose h3 { font-size: 21px; margin: 1.6em 0 .4em; }
 .prose p { margin: 0 0 1.1em; }
+.prose .poem { margin: 1.4em auto; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; max-width: 640px; }
+.prose .poem p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5em; margin: .3em 0; text-align: center; }
+@media (max-width: 600px) { .prose .poem p { grid-template-columns: 1fr; gap: 0; margin-bottom: .7em; } }
+.prose .source { font-size: .88em; color: var(--muted); margin-top: -.5em; }
 .prose blockquote {
   margin: 1.5em 0; padding: 14px 20px; background: var(--accent-soft);
   border-inline-start: 4px solid var(--accent); border-radius: 8px;
