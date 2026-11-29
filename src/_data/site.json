@@ -4,8 +4,25 @@
   "description": "مقالات وبحوث ورسائل",
   "url": "https://talebilm.pages.dev",
   "sections": [
-    { "key": "articles", "title": "مقالات", "url": "/articles/" },
-    { "key": "research", "title": "بحوث", "url": "/research/" },
-    { "key": "letters",  "title": "رسائل", "url": "/letters/" }
+    {
+      "key": "articles",
+      "title": "مقالات",
+      "url": "/articles/"
+    },
+    {
+      "key": "research",
+      "title": "بحوث",
+      "url": "/research/"
+    },
+    {
+      "key": "letters",
+      "title": "رسائل",
+      "url": "/letters/"
+    },
+    {
+      "key": "fawaid",
+      "title": "فوائد",
+      "url": "/fawaid/"
+    }
   ]
 }

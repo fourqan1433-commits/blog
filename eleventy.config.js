@@ -1,5 +1,5 @@
 // إعدادات بناء المدونة (Eleventy)
-const SECTIONS = ["articles", "research", "letters"];
+const SECTIONS = ["articles", "research", "letters", "fawaid"];
 
 // رابط مختصر يحافظ على الحروف العربية
 const arSlug = (s) =>

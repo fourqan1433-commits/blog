@@ -1,0 +1,1 @@
+{ "layout": "layouts/post.njk", "permalink": "/fawaid/{{ page.fileSlug | arSlug }}/", "section": "fawaid" }

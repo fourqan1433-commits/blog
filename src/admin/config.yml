@@ -70,6 +70,17 @@ collections:
     sortable_fields: [date, title, order]
     fields: *fields
 
+  - name: fawaid
+    label: "فوائد"
+    label_singular: "فائدة"
+    folder: src/fawaid
+    create: true
+    delete: true
+    slug: "{{title}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, order]
+    fields: *fields
+
   - name: pages
     label: "صفحات"
     delete: false

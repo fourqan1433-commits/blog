@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: فوائد
+pagination:
+  data: collections.fawaid
+  size: 12
+  alias: items
+permalink: "/fawaid/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+<header class="page-head">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ collections.fawaid.length | arNum }} عنصرًا</p>
+</header>
+{% if items.length %}
+<div class="grid">
+  {% for item in items %}{% include "card.njk" %}{% endfor %}
+</div>
+{% include "pagination.njk" %}
+{% else %}
+<p class="empty">لا يوجد محتوى في هذا القسم بعد.</p>
+{% endif %}
