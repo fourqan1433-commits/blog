@@ -3,28 +3,42 @@ layout: layouts/base.njk
 title: بحث
 permalink: /search/
 ---
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <header class="page-head"><h1>البحث في المدونة</h1></header>
-<div id="search" class="search-box"></div>
-<script src="/pagefind/pagefind-ui.js"></script>
-<script>
-  window.addEventListener('DOMContentLoaded', function () {
-    var ui = new PagefindUI({
-      element: '#search',
-      showSubResults: true,
-      showImages: false,
-      resetStyles: false,
-      translations: {
-        placeholder: 'اكتب كلمة أو عبارة…',
-        zero_results: 'لا نتائج لـ [SEARCH_TERM]',
-        many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
-        one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
-        load_more: 'المزيد من النتائج',
-        filters_label: 'تصفية',
-        clear_search: 'مسح'
-      }
-    });
-    var q = new URLSearchParams(location.search).get('q');
-    if (q) ui.triggerSearch(q);
-  });
-</script>
+
+<form class="sx" id="sx" role="search" onsubmit="return false">
+  <div class="sx-box">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="اكتب كلمة أو عبارة…" aria-label="كلمات البحث" autocomplete="off" autofocus>
+  </div>
+
+  <div class="sx-modes" role="radiogroup" aria-label="نوع البحث">
+    <label><input type="radio" name="m" value="phrase" checked><span>عبارة مطابقة</span></label>
+    <label><input type="radio" name="m" value="all"><span>كل الكلمات</span></label>
+    <label><input type="radio" name="m" value="any"><span>أي كلمة</span></label>
+  </div>
+
+  <details class="sx-more" id="more">
+    <summary>خيارات أخرى</summary>
+    <div class="sx-grid">
+      <label>القسم
+        <select id="sec"><option value="">كل الأقسام</option>{% for s in site.sections %}<option value="{{ s.key }}">{{ s.title }}</option>{% endfor %}</select>
+      </label>
+      <label>التصنيف
+        <select id="cat"><option value="">كل التصنيفات</option>{% for c in collections.categoryList %}<option value="{{ c.name }}">{{ c.name }}</option>{% endfor %}</select>
+      </label>
+      <label>البحث في
+        <select id="scope"><option value="all">العنوان والنص</option><option value="title">العنوان فقط</option></select>
+      </label>
+      <label>الترتيب
+        <select id="sort"><option value="rel">الأقرب للبحث</option><option value="new">الأحدث</option><option value="old">الأقدم</option></select>
+      </label>
+      <label class="sx-check"><input type="checkbox" id="norm" checked> تجاهل التشكيل والمدّ وصور الهمزة (أ إ آ ا، ة ه، ى ي)</label>
+    </div>
+  </details>
+</form>
+
+<p class="sx-status muted" id="status" aria-live="polite"></p>
+<div id="results" class="sx-results"></div>
+
+<script>window.SECTIONS = {{ site.sections | dump | safe }};</script>
+<script src="/js/search.js" defer></script>
